@@ -68,9 +68,25 @@ jobs:
                   fi
                   printf 'sarif-file=%s\n' "$sarif_file" >> "$GITHUB_OUTPUT"
 
+            - name: Fill empty SARIF result messages
+              id: normalize-sarif
+              shell: bash
+              env:
+                  SARIF_FILE: ${{ steps.verify-sarif.outputs.sarif-file }}
+              run: |
+                  set -euo pipefail
+                  normalized_sarif_file="$(mktemp "$RUNNER_TEMP/normalized-sarif.XXXXXX")"
+                  jq '.runs[].results[]? |=
+                      if (.message.text // "") == "" and (.message.markdown // "") == "" and
+                         (.message.id // "") == "" then
+                        .message.text = ("SARIF reported " + (.ruleId // "an issue") + " without a message.")
+                      else . end' \
+                    "$SARIF_FILE" > "$normalized_sarif_file"
+                  printf 'sarif-file=%s\n' "$normalized_sarif_file" >> "$GITHUB_OUTPUT"
+
             - name: Upload SARIF to GitHub
               uses: github/codeql-action/upload-sarif@v4.39.4
               with:
-                  sarif_file: ${{ steps.verify-sarif.outputs.sarif-file }}
+                  sarif_file: ${{ steps.normalize-sarif.outputs.sarif-file }}
                   category: ${{ inputs.category }}
                   wait-for-processing: true
