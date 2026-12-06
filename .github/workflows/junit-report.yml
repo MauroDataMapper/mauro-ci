@@ -43,7 +43,7 @@ jobs:
                   path: junit-results
 
             - name: Publish test results
-              uses: dorny/test-reporter@v3.2.0
+              uses: dorny/test-reporter@v3.3.1
               with:
                   name: ${{ inputs.report-name }}
                   path: "junit-results/**/*.xml"
