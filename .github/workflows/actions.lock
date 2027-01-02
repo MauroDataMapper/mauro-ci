@@ -31,7 +31,7 @@ workflows:
     '.github/workflows/megalinter.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'oxsecurity/megalinter@v10.2.0'
+        - 'oxsecurity/megalinter@v11.0.0'
     '.github/workflows/node-ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
@@ -111,9 +111,9 @@ dependencies:
         commit: 'sha1-e8fca55a592a1b6a1217db26eec54c8faaf5aceb'
         owner_id: 124156
         repo_id: 743626948
-    'oxsecurity/megalinter@v10.2.0':
-        ref: 'v10.2.0'
-        commit: 'sha1-f2fe8c1cba37091848df3e524066c8c23ef353ed'
+    'oxsecurity/megalinter@v11.0.0':
+        ref: 'v11.0.0'
+        commit: 'sha1-29171d71cad95984f05ed4df771ede29b6649c4d'
         owner_id: 89921661
         repo_id: 304830226
     'zulip/github-actions-zulip@v2.0.2':
